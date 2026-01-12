@@ -759,7 +759,16 @@ if (draft) {
     if (field) field.value = data[key];
   });
 }
-
+//backend code
+document.getElementById('save-draft').onclick = async () => {
+  const formData = new FormData(document.querySelector('#wizard'));
+  const resp = await fetch('/api/cases', {
+    method: 'POST',
+    body: formData
+  });
+  const data = await resp.json();
+  alert(`Draft saved! ID: ${data.id}`);
+};
 </script>
 </body>
 
