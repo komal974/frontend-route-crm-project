@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matter Templates</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid mt-4">
+        <a href="/matters" class="btn btn-secondary mb-4">&larr; Back to Matters</a>
+        
+        <div class="row">
+            <!-- Create Template Form -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">New Template</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="templateForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="template_name" placeholder="Template Name *" required>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-select" name="practice_area" required>
+                                    <option value="">Practice Area</option>
+                                    <option value="Family Law">Family Law</option>
+                                    <option value="Criminal">Criminal</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" name="checklist" placeholder="Checklist tasks (JSON format)" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Save Template</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Templates -->
+            <div class="col-md-8">
+                <h4>Saved Templates</h4>
+                <div class="row">
+                    <% if (templates && templates.length > 0) { %>
+                        <% templates.forEach(template => { %>
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title"><%= template.template_name %></h6>
+                                    <small class="text-muted"><%= template.practice_area %></small>
+                                    <br>
+                                    <small class="text-success">Tasks: <%= template.checklist ? template.checklist.length : 0 %></small>
+                                    <div class="mt-2">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="applyTemplate('<%= template._id %>')">
+                                            Apply to Matter
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="col-12">
+                            <div class="text-center py-5">
+                                <h5>No templates yet</h5>
+                                <p>Create your first template above</p>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('templateForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            const response = await fetch('/api/templates', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (response.ok) location.reload();
+        });
+
+        function applyTemplate(templateId) {
+            const matterId = prompt('Enter Matter ID:');
+            if (matterId) {
+                fetch(`/api/matters/${matterId}/apply-template/${templateId}`, { method: 'POST' })
+                    .then(() => alert('Template applied successfully!'))
+                    .catch(() => alert('Error applying template'));
+            }
+        }
+    </script>
+</body>
+</html>

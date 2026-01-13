@@ -1,0 +1,775 @@
+<%- include('partials/html') %>
+
+<head>
+    <%- include('partials/title-meta') %>
+
+    <%- include('partials/head-css') %>
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        <%- include('partials/menu') %>
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="page-content">
+
+            <div class="page-container">
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header d-flex align-items-center">
+                                <h4 class="header-title">A Basic Wizard</h4>
+                            </div>
+
+                            <div class="card-body pt-0">
+                                <form>
+                                    <div id="basicwizard">
+                                        <ul class="nav nav-pills nav-justified form-wizard-header mb-4">
+                                            <li class="nav-item">
+                                                <a href="#basictab1" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-person-circle fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Account</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#basictab2" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-emoji-smile fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Profile</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#basictab3" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-check2-circle fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Finish</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content b-0 mb-0">
+                                            <div class="tab-pane" id="basictab1">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="userName">User
+                                                                name</label>
+                                                            <div class="col-md-9">
+                                                                <input type="text" class="form-control" id="userName"
+                                                                    name="userName" value="johne">
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="password">
+                                                                Password</label>
+                                                            <div class="col-md-9">
+                                                                <input type="password" id="password" name="password"
+                                                                    class="form-control" value="123456789">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="confirm">Re
+                                                                Password</label>
+                                                            <div class="col-md-9">
+                                                                <input type="password" id="confirm" name="confirm"
+                                                                    class="form-control" value="123456789">
+                                                            </div>
+                                                        </div>
+                                                    </div> <!-- end col -->
+                                                </div> <!-- end row -->
+                                            </div>
+
+                                            <div class="tab-pane" id="basictab2">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="name"> First
+                                                                name</label>
+                                                            <div class="col-md-9">
+                                                                <input type="text" id="name" name="name"
+                                                                    class="form-control" value="Francis">
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="surname"> Last
+                                                                name</label>
+                                                            <div class="col-md-9">
+                                                                <input type="text" id="surname" name="surname"
+                                                                    class="form-control" value="Brinkman">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label"
+                                                                for="email">Email</label>
+                                                            <div class="col-md-9">
+                                                                <input type="email" id="email" name="email"
+                                                                    class="form-control" value="cory1979@hotmail.com">
+                                                            </div>
+                                                        </div>
+                                                    </div> <!-- end col -->
+                                                </div> <!-- end row -->
+                                            </div>
+
+                                            <div class="tab-pane" id="basictab3">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="text-center">
+                                                            <h2 class="mt-0"><i class="bi bi-check2-all"></i></h2>
+                                                            <h3 class="mt-0">Thank you !</h3>
+
+                                                            <p class="w-75 mb-2 mx-auto">Quisque nec turpis at urna
+                                                                dictum luctus. Suspendisse convallis dignissim eros at
+                                                                volutpat. In egestas mattis dui. Aliquam
+                                                                mattis dictum aliquet.</p>
+
+                                                            <div class="mb-3">
+                                                                <div class="form-check d-inline-block">
+                                                                    <input type="checkbox"
+                                                                        class="form-check-input fs-15"
+                                                                        id="customCheck1">
+                                                                    <label class="form-check-label" for="customCheck1">I
+                                                                        agree with the Terms and Conditions</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> <!-- end col -->
+                                                </div> <!-- end row -->
+                                            </div>
+
+                                            <div class="d-flex wizard justify-content-between flex-wrap gap-2 mt-3">
+                                                <div class="first">
+                                                    <a href="javascript:void(0);" class="btn btn-primary">
+                                                        First
+                                                    </a>
+                                                </div>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <div class="previous">
+                                                        <a href="javascript:void(0);" class="btn btn-primary">
+                                                            <i class="bx bx-left-arrow-alt me-2"></i>Back To Previous
+                                                        </a>
+                                                    </div>
+                                                    <div class="next">
+                                                        <a href="javascript:void(0);"
+                                                            class="btn btn-primary mt-3 mt-md-0">
+                                                            Next Step<i class="bx bx-right-arrow-alt ms-2"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="last">
+                                                    <a href="javascript:void(0);" class="btn btn-primary mt-3 mt-md-0">
+                                                        Finish
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div> <!-- tab-content -->
+
+                                    </div> <!-- end #basicwizard-->
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header d-flex align-items-center">
+                                <h4 class="header-title">Wizard With Progress Bar</h4>
+                            </div>
+
+                            <div class="card-body pt-0">
+                                <form>
+                                    <div id="progressbarwizard">
+
+                                        <ul class="nav nav-pills nav-justified form-wizard-header mb-3">
+                                            <li class="nav-item">
+                                                <a href="#account-2" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-person-circle fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Account</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#profile-tab-2" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-emoji-smile fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Profile</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#finish-2" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-check2-circle fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Finish</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content b-0 mb-0">
+
+                                            <div id="bar" class="progress mb-3" style="height: 7px;">
+                                                <div
+                                                    class="bar progress-bar progress-bar-striped progress-bar-animated bg-success">
+                                                </div>
+                                            </div>
+
+                                            <div class="tab-pane" id="account-2">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="userName1">User
+                                                                name</label>
+                                                            <div class="col-md-9">
+                                                                <input type="text" class="form-control" id="userName1"
+                                                                    name="userName1" value="johne">
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="password1">
+                                                                Password</label>
+                                                            <div class="col-md-9">
+                                                                <input type="password" id="password1" name="password1"
+                                                                    class="form-control" value="123456789">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="confirm1">Re
+                                                                Password</label>
+                                                            <div class="col-md-9">
+                                                                <input type="password" id="confirm1" name="confirm1"
+                                                                    class="form-control" value="123456789">
+                                                            </div>
+                                                        </div>
+                                                    </div> <!-- end col -->
+                                                </div> <!-- end row -->
+                                            </div>
+
+                                            <div class="tab-pane" id="profile-tab-2">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="name1"> First
+                                                                name</label>
+                                                            <div class="col-md-9">
+                                                                <input type="text" id="name1" name="name1"
+                                                                    class="form-control" value="Francis">
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label" for="surname1"> Last
+                                                                name</label>
+                                                            <div class="col-md-9">
+                                                                <input type="text" id="surname1" name="surname1"
+                                                                    class="form-control" value="Brinkman">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label"
+                                                                for="email1">Email</label>
+                                                            <div class="col-md-9">
+                                                                <input type="email" id="email1" name="email1"
+                                                                    class="form-control" value="cory1979@hotmail.com">
+                                                            </div>
+                                                        </div>
+                                                    </div> <!-- end col -->
+                                                </div> <!-- end row -->
+                                            </div>
+
+                                            <div class="tab-pane" id="finish-2">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="text-center">
+                                                            <h2 class="mt-0"><i class="bi bi-check2-all"></i></h2>
+                                                            <h3 class="mt-0">Thank you !</h3>
+
+                                                            <p class="w-75 mb-2 mx-auto">Quisque nec turpis at urna
+                                                                dictum luctus. Suspendisse convallis dignissim eros at
+                                                                volutpat. In egestas mattis dui. Aliquam
+                                                                mattis dictum aliquet.</p>
+
+                                                            <div class="mb-3">
+                                                                <div class="form-check d-inline-block">
+                                                                    <input type="checkbox"
+                                                                        class="form-check-input fs-15"
+                                                                        id="customCheck3">
+                                                                    <label class="form-check-label" for="customCheck3">I
+                                                                        agree with the Terms and Conditions</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> <!-- end col -->
+                                                </div> <!-- end row -->
+                                            </div>
+
+                                            <div class="d-flex wizard justify-content-between flex-wrap gap-2 mt-3">
+                                                <div class="first">
+                                                    <a href="javascript:void(0);" class="btn btn-primary">
+                                                        First
+                                                    </a>
+                                                </div>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <div class="previous">
+                                                        <a href="javascript:void(0);" class="btn btn-primary">
+                                                            <i class="bx bx-left-arrow-alt me-2"></i>Back To Previous
+                                                        </a>
+                                                    </div>
+                                                    <div class="next">
+                                                        <a href="javascript:void(0);"
+                                                            class="btn btn-primary mt-3 mt-md-0">
+                                                            Next Step<i class="bx bx-right-arrow-alt ms-2"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="last">
+                                                    <a href="javascript:void(0);" class="btn btn-primary mt-3 mt-md-0">
+                                                        Finish
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                        </div> <!-- tab-content -->
+                                    </div> <!-- end #progressbarwizard-->
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header d-flex align-items-center">
+                                <h4 class="header-title">Wizard With Form Validation</h4>
+                            </div>
+
+                            <div class="card-body pt-0">
+                                <form>
+                                    <div id="validation-wizard">
+                                        <ul class="nav nav-pills nav-justified form-wizard-header mb-3">
+                                            <li class="nav-item" data-target-form="#accountForm">
+                                                <a href="#first" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-person-circle fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Account</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item" data-target-form="#profileForm">
+                                                <a href="#second" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-emoji-smile fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Profile</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item" data-target-form="#otherForm">
+                                                <a href="#third" data-bs-toggle="tab" data-toggle="tab"
+                                                    class="nav-link rounded-0 py-2">
+                                                    <i class="bi bi-check2-circle fs-18 align-middle me-1"></i>
+                                                    <span class="d-none d-sm-inline">Finish</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content">
+
+                                            <div class="tab-pane" id="first">
+                                                <form id="accountForm" method="post" action="#" class="form-horizontal">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="row mb-3">
+                                                                <label class="col-md-3 col-form-label"
+                                                                    for="userName3">User name</label>
+                                                                <div class="col-md-9">
+                                                                    <input type="text" class="form-control"
+                                                                        id="userName3" name="userName3" required>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row mb-3">
+                                                                <label class="col-md-3 col-form-label" for="password3">
+                                                                    Password</label>
+                                                                <div class="col-md-9">
+                                                                    <input type="password" id="password3"
+                                                                        name="password3" class="form-control" required>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="row mb-3">
+                                                                <label class="col-md-3 col-form-label" for="confirm3">Re
+                                                                    Password</label>
+                                                                <div class="col-md-9">
+                                                                    <input type="password" id="confirm3" name="confirm3"
+                                                                        class="form-control" required>
+                                                                </div>
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+                                                </form>
+                                            </div>
+
+                                            <div class="tab-pane fade" id="second">
+                                                <form id="profileForm" method="post" action="#" class="form-horizontal">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="row mb-3">
+                                                                <label class="col-md-3 col-form-label" for="name3">
+                                                                    First name</label>
+                                                                <div class="col-md-9">
+                                                                    <input type="text" id="name3" name="name3"
+                                                                        class="form-control" required>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row mb-3">
+                                                                <label class="col-md-3 col-form-label" for="surname3">
+                                                                    Last name</label>
+                                                                <div class="col-md-9">
+                                                                    <input type="text" id="surname3" name="surname3"
+                                                                        class="form-control" required>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="row mb-3">
+                                                                <label class="col-md-3 col-form-label"
+                                                                    for="email3">Email</label>
+                                                                <div class="col-md-9">
+                                                                    <input type="email" id="email3" name="email3"
+                                                                        class="form-control" required>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <!-- end col -->
+                                                    </div>
+                                                    <!-- end row -->
+                                                </form>
+                                            </div>
+
+                                            <div class="tab-pane fade" id="third">
+                                                <form id="otherForm" method="post" action="#" class="form-horizontal">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="text-center">
+                                                                <h2 class="mt-0">
+                                                                    <i class="bi bi-check2-all"></i>
+                                                                </h2>
+                                                                <h3 class="mt-0">Thank you !</h3>
+
+                                                                <p class="w-75 mb-2 mx-auto">Quisque nec turpis at urna
+                                                                    dictum luctus. Suspendisse convallis dignissim eros
+                                                                    at volutpat. In egestas mattis
+                                                                    dui. Aliquam mattis dictum aliquet.</p>
+
+                                                                <div class="mb-3">
+                                                                    <div class="form-check d-inline-block">
+                                                                        <input type="checkbox"
+                                                                            class="form-check-input fs-15"
+                                                                            id="customCheck4" required>
+                                                                        <label class="form-check-label"
+                                                                            for="customCheck4">I agree with the Terms
+                                                                            and Conditions</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <!-- end col -->
+                                                    </div>
+                                                    <!-- end row -->
+                                                </form>
+                                            </div>
+
+                                            <div class="d-flex wizard justify-content-between flex-wrap gap-2 mt-3">
+                                                <div class="first">
+                                                    <a href="javascript:void(0);" class="btn btn-primary">
+                                                        First
+                                                    </a>
+                                                </div>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <div class="previous">
+                                                        <a href="javascript:void(0);" class="btn btn-primary">
+                                                            <i class="bx bx-left-arrow-alt me-2"></i>Back To Previous
+                                                        </a>
+                                                    </div>
+                                                    <div class="next">
+                                                        <a href="javascript:void(0);"
+                                                            class="btn btn-primary mt-3 mt-md-0">
+                                                            Next Step<i class="bx bx-right-arrow-alt ms-2"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="last">
+                                                    <a href="javascript:void(0);" class="btn btn-primary mt-3 mt-md-0">
+                                                        Finish
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                        </div> <!-- tab-content -->
+                                    </div> <!-- end #validation-wizard-->
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- end row -->
+
+            </div> <!-- container -->
+
+            <%- include('partials/footer') %>
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+
+    <%- include('partials/customizer') %>
+
+    <%- include('partials/footer-scripts') %>
+
+    <!-- Bootstrap Wizard Form js -->
+    <script src="/vendor/vanilla-wizard/wizard.min.js"></script>
+
+    <!-- Wizard Form Demo js -->
+    <script src="/js/components/form-wizard.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+    
+<html lang="en" data-bs-theme="light" data-topbar="dark">
+<%- include('partials/title-meta', {title: 'Form Wizard'}) %>
+<%- include('partials/head-css') %>
+
+<body>
+  <div id="layout-wrapper">
+    <%- include('partials/menu') %>
+    <%- include('partials/topbar') %>
+    
+    <div class="main-content">
+      <div class="page-content">
+        <div class="container-fluid">
+          <%- include('partials/page-title', {title: 'Case Filing Wizard', cards: 'Forms'}) %>
+          
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card">
+                <div class="card-body">
+                  <form id="wizard" action="/cases/submit" method="POST">
+                    <!-- Step 1: Case Details -->
+                    <div class="wizard-step">
+                      <h4>1. Case Details</h4>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Court/Bench/District</label>
+                        <div class="col-md-9"><input type="text" class="form-control" name="court"></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Case Type/Filing Category</label>
+                        <div class="col-md-9"><input type="text" class="form-control" name="caseType"></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Language</label>
+                        <div class="col-md-9">
+                          <select class="form-select" name="language">
+                            <option>English</option><option>Hindi</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Case Title</label>
+                        <div class="col-md-9"><input type="text" class="form-control" name="caseTitle"></div>
+                      </div>
+                    </div>
+
+                    <!-- Step 2: Filing & Parties -->
+                    <div class="wizard-step">
+                      <h4>2. Filing & Parties</h4>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Filing Date (Auto/Read-only)</label>
+                        <div class="col-md-9"><input type="date" class="form-control" name="filingDate" readonly></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Party Role</label>
+                        <div class="col-md-9"><input type="text" class="form-control" name="partyRole" placeholder="Litigant/Repeatable"></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Name/Organization</label>
+                        <div class="col-md-9"><input type="text" class="form-control" name="partyName"></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Address</label>
+                        <div class="col-md-9">
+                          <input type="text" class="form-control" name="address" placeholder="Email, State, Pin, Country">
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 3: Facts -->
+                    <div class="wizard-step">
+                      <h4>3. Facts (Repeatable)</h4>
+                      <div id="facts-container">
+                        <div class="fact-row row mb-3">
+                          <div class="col-md-3"><input type="date" class="form-control" name="factDate[]" placeholder="Fact Date (Opt)"></div>
+                          <div class="col-md-7"><textarea class="form-control" name="factDesc[]" placeholder="Fact Description"></textarea></div>
+                          <div class="col-md-2"><button type="button" class="btn btn-danger btn-sm remove-fact">Remove</button></div>
+                        </div>
+                      </div>
+                      <button type="button" id="add-fact" class="btn btn-success btn-sm">Add Fact Row</button>
+                    </div>
+
+                    <!-- Step 4: Cause of Action -->
+                    <div class="wizard-step">
+                      <h4>4. Cause of Action</h4>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Cause Action Date</label>
+                        <div class="col-md-9"><input type="date" class="form-control" name="causeDate"></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Cause of Action</label>
+                        <div class="col-md-9"><textarea class="form-control" name="causeAction" rows="3"></textarea></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Subject Matter</label>
+                        <div class="col-md-9"><input type="text" class="form-control" name="subjectMatter"></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Prayer/Relief</label>
+                        <div class="col-md-9"><textarea class="form-control" name="prayerRelief" rows="3"></textarea></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Valuation Amount</label>
+                        <div class="col-md-9"><input type="number" class="form-control" name="valuationAmount"></div>
+                      </div>
+                      <div class="row mb-3">
+                        <label class="col-md-3 col-form-label">Acts (Multi-select)</label>
+                        <div class="col-md-9">
+                          <select class="form-select" name="acts[]" multiple>
+                            <option>IPC</option><option>CPC</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 5: Review & Submit -->
+                    <div class="wizard-step">
+                      <h4>5. Review Summary</h4>
+                      <div id="review-summary"></div>
+                      <div class="mt-4">
+                        <button type="button" class="btn btn-secondary" id="save-draft">Save Draft</button>
+                        <button type="submit" class="btn btn-primary">Submit Case</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <%- include('partials/footer') %>
+    </div>
+  </div>
+  
+  <%- include('partials/footer-scripts') %>
+  <script src="/js/components/form-wizard.js"></script>
+  <script>
+    // Initialize wizard
+    new Wizard('#wizard', {
+      progress: true,
+      validate: true
+    });
+
+    // Auto filing date
+    document.querySelector('[name="filingDate"]').valueAsDate = new Date();
+
+    // Dynamic facts rows
+    document.getElementById('add-fact').addEventListener('click', function() {
+      const container = document.getElementById('facts-container');
+      const row = container.firstElementChild.cloneNode(true);
+      container.appendChild(row);
+    });
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('remove-fact')) {
+        e.target.closest('.fact-row').remove();
+      }
+    });
+
+    // Review summary (populate on step 4->5)
+    document.getElementById('wizard').addEventListener('wz.stepchange', function(e) {
+      if (e.detail.nextIndex === 4) { // Step 5
+        updateSummary();
+      }
+    });
+    function updateSummary() {
+      const formData = new FormData(document.getElementById('wizard'));
+      let summary = '<ul>';
+      for (let [key, value] of formData.entries()) {
+        summary += <li><strong>${key}:</strong> ${value}</li>;
+      }
+      summary += '</ul>';
+      document.getElementById('review-summary').innerHTML = summary;
+    }
+  
+  // Enhanced validation
+new Wizard('#wizard', {
+  progress: true,
+  validate: function(currentIndex) {
+    const step = document.querySelectorAll('.wizard-step')[currentIndex];
+    const required = step.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(field => {
+      if (!field.value.trim()) {
+        field.classList.add('is-invalid');
+        valid = false;
+      } else {
+        field.classList.remove('is-invalid');
+      }
+    });
+    return valid;
+  }
+});
+
+ 
+document.getElementById('save-draft').addEventListener('click', () => {
+  const formData = new FormData(document.getElementById('wizard'));
+  const data = Object.fromEntries(formData);
+  localStorage.setItem('caseDraft', JSON.stringify(data));
+  alert('Draft saved!');
+});
+
+// Load Draft on page load
+const draft = localStorage.getItem('caseDraft');
+if (draft) {
+  const data = JSON.parse(draft);
+  Object.keys(data).forEach(key => {
+    const field = document.querySelector([name="${key}"]);
+    if (field) field.value = data[key];
+  });
+}
+//backend code
+document.getElementById('save-draft').onclick = async () => {
+  const formData = new FormData(document.querySelector('#wizard'));
+  const resp = await fetch('/api/cases', {
+    method: 'POST',
+    body: formData
+  });
+  const data = await resp.json();
+  alert(`Draft saved! ID: ${data.id}`);
+};
+</script>
+</body>
+
+</html>
