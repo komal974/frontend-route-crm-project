@@ -1,97 +1,184 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Matter Templates</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<%- include('partials/title-meta', { title: 'Matter Templates' }) %>
+<%- include('partials/head-css') %>
+
 <body>
-    <div class="container-fluid mt-4">
-        <a href="/matters" class="btn btn-secondary mb-4">&larr; Back to Matters</a>
-        
-        <div class="row">
-            <!-- Create Template Form -->
+  <div id="wrapper"><style>
+  /* Ensure content is not hidden under sidebar */
+  #wrapper {
+    overflow: hidden;
+  }
+
+  .content-page {
+    margin-left: 500px; /* same width as sidebar */
+    margin-top:100px;
+  }
+
+  @media (max-width: 991.98px) {
+    .content-page {
+      margin-left: 0;
+    }
+  }
+</style>
+
+
+    <!-- LEFT SIDEBAR + TOPBAR (Adminto) -->
+    <%- include('partials/menu') %>
+
+    <!-- ============================================================== -->
+    <!-- Start Page Content here -->
+    <!-- ============================================================== -->
+
+    <div class="content-page">
+      <div class="content">
+
+        <div class="container-fluid">
+
+          <!-- Page Title -->
+          <div class="row">
+            <div class="col-12">
+              <div class="page-title-box d-flex justify-content-between align-items-center">
+                <h4 class="page-title mb-0">Matter Templates</h4>
+                <a href="/matters" class="btn btn-secondary">
+                  ← Back to Matters
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+
+            <!-- Create Template -->
             <div class="col-md-4">
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="mb-0">New Template</h5>
-                    </div>
-                    <div class="card-body">
-                        <form id="templateForm">
-                            <div class="mb-3">
-                                <input type="text" class="form-control" name="template_name" placeholder="Template Name *" required>
-                            </div>
-                            <div class="mb-3">
-                                <select class="form-select" name="practice_area" required>
-                                    <option value="">Practice Area</option>
-                                    <option value="Family Law">Family Law</option>
-                                    <option value="Criminal">Criminal</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <textarea class="form-control" name="checklist" placeholder="Checklist tasks (JSON format)" rows="3"></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100">Save Template</button>
-                        </form>
-                    </div>
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="mb-0">New Template</h5>
                 </div>
+                <div class="card-body">
+                  <form id="templateForm">
+                    <div class="mb-3">
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="name"
+                        placeholder="Template Name *"
+                        required>
+                    </div>
+
+                    <div class="mb-3">
+                      <select class="form-select" name="practicearea" required>
+                        <option value="">Practice Area *</option>
+                        <option value="Family Law">Family Law</option>
+                        <option value="Criminal">Criminal</option>
+                        <option value="Civil">Civil</option>
+                      </select>
+                    </div>
+
+                    <div class="mb-3">
+                      <textarea
+                        class="form-control"
+                        name="tasks"
+                        rows="3"
+                        placeholder='Tasks (JSON format e.g. ["Draft notice","Client meeting"])'></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                      Save Template
+                    </button>
+                  </form>
+                </div>
+              </div>
             </div>
 
-            <!-- Saved Templates -->
+            <!-- Templates List -->
             <div class="col-md-8">
-                <h4>Saved Templates</h4>
-                <div class="row">
-                    <% if (templates && templates.length > 0) { %>
-                        <% templates.forEach(template => { %>
-                        <div class="col-md-6 mb-3">
-                            <div class="card">
-                                <div class="card-body">
-                                    <h6 class="card-title"><%= template.template_name %></h6>
-                                    <small class="text-muted"><%= template.practice_area %></small>
-                                    <br>
-                                    <small class="text-success">Tasks: <%= template.checklist ? template.checklist.length : 0 %></small>
-                                    <div class="mt-2">
-                                        <button class="btn btn-sm btn-outline-primary" onclick="applyTemplate('<%= template._id %>')">
-                                            Apply to Matter
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+              <div class="row">
+                <% if (!templates || templates.length === 0) { %>
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="card-body text-center text-muted">
+                        No templates created yet.
+                      </div>
+                    </div>
+                  </div>
+                <% } else { %>
+                  <% templates.forEach(t => { %>
+                    <div class="col-md-6 mb-3">
+                      <div class="card h-100">
+                        <div class="card-body">
+                          <h5 class="card-title mb-1"><%= t.name %></h5>
+                          <p class="text-muted mb-2"><%= t.practicearea %></p>
+
+                          <p class="mb-3">
+                            <strong>Tasks:</strong>
+                            <%= t.tasks ? t.tasks.length : 0 %>
+                          </p>
+
+                          <button
+                            class="btn btn-sm btn-success"
+                            onclick="applyTemplate('<%= t._id %>')">
+                            Apply to Matter
+                          </button>
                         </div>
-                        <% }) %>
-                    <% } else { %>
-                        <div class="col-12">
-                            <div class="text-center py-5">
-                                <h5>No templates yet</h5>
-                                <p>Create your first template above</p>
-                            </div>
-                        </div>
-                    <% } %>
-                </div>
+                      </div>
+                    </div>
+                  <% }) %>
+                <% } %>
+              </div>
             </div>
-        </div>
-    </div>
 
-    <script>
-        document.getElementById('templateForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const formData = new FormData(e.target);
-            const data = Object.fromEntries(formData);
-            const response = await fetch('/api/templates', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-            if (response.ok) location.reload();
-        });
+          </div>
 
-        function applyTemplate(templateId) {
-            const matterId = prompt('Enter Matter ID:');
-            if (matterId) {
-                fetch(`/api/matters/${matterId}/apply-template/${templateId}`, { method: 'POST' })
-                    .then(() => alert('Template applied successfully!'))
-                    .catch(() => alert('Error applying template'));
-            }
+        </div> <!-- container-fluid -->
+
+      </div> <!-- content -->
+
+    </div> <!-- content-page -->
+
+    <!-- ============================================================== -->
+    <!-- End Page content -->
+    <!-- ============================================================== -->
+
+  </div> <!-- /wrapper -->
+
+  <script>
+    // Create template
+    document.getElementById('templateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+
+      if (data.tasks) {
+        try {
+          data.tasks = JSON.parse(data.tasks);
+        } catch {
+          alert('Tasks must be valid JSON');
+          return;
         }
-    </script>
+      }
+
+      const res = await fetch('/matters/templates', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) location.reload();
+      else alert('Failed to save template');
+    });
+
+    // Apply template
+    function applyTemplate(templateId) {
+      const matterId = prompt('Enter Matter ID to apply this template:');
+      if (!matterId) return;
+
+      fetch(`/matters/apply-template/${templateId}/${matterId}`, {
+        method: 'POST'
+      })
+      .then(() => window.location.href = `/matters/${matterId}`)
+      .catch(() => alert('Error applying template'));
+    }
+  </script>
+
+  <%- include('partials/footer-scripts') %>
 </body>
-</html>

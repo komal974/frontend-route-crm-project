@@ -894,6 +894,11 @@
         <%- include('partials/customizer') %>
 
         <%- include('partials/footer-scripts') %>
+        res.render('index', {
+        title: 'Dashboard',
+                activePath: req.path
+        });
+
 
         <!-- Apex Chart js -->
         <script src="/vendor/apexcharts/apexcharts.min.js"></script>

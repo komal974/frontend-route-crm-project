@@ -472,8 +472,14 @@ router.post('/cases/submit', (req, res) => {
 });
 
 // ... rest of existing routes
+router.get('/', (req, res) => {
+  res.render('index', {
+    title: 'Dashboard',
+    activePath: req.path
+  });
+});
+
 
 module.exports = router;
 
 
-module.exports = route;

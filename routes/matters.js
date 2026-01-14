@@ -166,5 +166,63 @@ router.post('/api/matters/:id/apply-template/:templateId', (req, res) => {
   fakeTasks.push(...newTasks);
   res.json({ success: true, tasks_created: newTasks.length });
 });
+//active chnange
+router.get('/', async (req, res) => {
+  // ...
+  res.render('matters', { matters, activePath: req.path });
+});
+
+router.get('/new', (req, res) => {
+  res.render('matters-new', { activePath: req.path });
+});
+
+router.get('/templates', (req, res) => {
+  res.render('templates', { templates, activePath: req.path });
+});
+
+router.get('/:id', async (req, res) => {
+  // ...
+  res.render('matter-workspace', { matter, tasks, activePath: req.path });
+});
+//back to home <a href="/" class="btn btn-primary mb-3">
+  // List templates
+router.get('/templates', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM matter_templates ORDER BY id DESC');
+    res.render('templates', {
+      title: 'Matter Templates',
+      templates: result.rows,
+      activePath: req.path
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Error loading templates');
+  }
+});
+
+// New template form (simple textarea list of tasks)
+router.get('/templates/new', (req, res) => {
+  res.render('templates-new', {
+    title: 'New Template',
+    activePath: req.path
+  });
+});
+
+// Save new template
+
+router.get('/templates', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM matter_templates ORDER BY id DESC');
+    res.render('templates', {
+      title: 'Matter Templates',
+      templates: result.rows,
+      activePath: req.path   // ← add this
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Error loading templates');
+  }
+});
+
 
 module.exports = router;
